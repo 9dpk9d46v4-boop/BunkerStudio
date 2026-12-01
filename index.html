@@ -1,0 +1,31 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Колесо фортуны</title>
+<style>
+body{margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;background:#1e1e2f;color:#fff;font-family:sans-serif;overflow:hidden}
+.wheel-container{position:relative;width:320px;height:320px}
+.pointer{position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:30px solid #ff4757;z-index:10}
+canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 0 20px rgba(0,0,0,.5)}
+button{margin-top:30px;padding:15px 40px;font-size:18px;font-weight:bold;color:#fff;background:#ff4757;border:none;border-radius:30px;cursor:pointer}
+button:disabled{background:#555}
+#result{margin-top:20px;font-size:22px;font-weight:bold;min-height:30px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wheel-container"><div class="pointer"></div><canvas id="wheel" width="400" height="400"></canvas></div>
+<button id="spinBtn">КРУТИТЬ</button>
+<div id="result"></div>
+<script>
+const sectors=[{color:"#FF6B6B",label:"Приз 1"},{color:"#4ECDC4",label:"Приз 2"},{color:"#45B7D1",label:"Приз 3"},{color:"#FFA07A",label:"Приз 4"},{color:"#98D8C8",label:"Приз 5"},{color:"#F7DC6F",label:"Приз 6"}];
+const canvas=document.getElementById("wheel"),ctx=canvas.getContext("2d"),spinBtn=document.getElementById("spinBtn"),resultDiv=document.getElementById("result"),arc=(2*Math.PI)/sectors.length;
+let currentAngle=0,isSpinning=false;
+function drawWheel(){for(let i=0;i<sectors.length;i++){const angle=currentAngle+i*arc;ctx.beginPath();ctx.fillStyle=sectors[i].color;ctx.moveTo(200,200);ctx.arc(200,200,200,angle,angle+arc);ctx.lineTo(200,200);ctx.fill();ctx.save();ctx.translate(200,200);ctx.rotate(angle+arc/2);ctx.textAlign="right";ctx.fillStyle="#fff";ctx.font="bold 22px sans-serif";ctx.fillText(sectors[i].label,175,8);ctx.restore()}}
+drawWheel();
+spinBtn.addEventListener("click",()=>{if(isSpinning)return;isSpinning=true;spinBtn.disabled=true;resultDiv.textContent="";const spinAngle=Math.random()*10+15,duration=4000,start=performance.now(),startAngle=currentAngle;function animate(time){const progress=Math.min((time-start)/duration,1);currentAngle=startAngle+spinAngle*(1-Math.pow(1-progress,3));ctx.clearRect(0,0,400,400);drawWheel();if(progress<1){requestAnimationFrame(animate)}else{isSpinning=false;spinBtn.disabled=false;const pointerAngle=(1.5*Math.PI-((currentAngle%(2*Math.PI)+2*Math.PI)%(2*Math.PI))+2*Math.PI)%(2*Math.PI);resultDiv.textContent="Выпало: "+sectors[Math.floor(pointerAngle/arc)].label}}requestAnimationFrame(animate)});
+</script>
+</body>
+</html>
