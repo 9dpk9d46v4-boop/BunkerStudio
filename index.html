@@ -12,66 +12,171 @@
 
 <title>BUNKER STUDIO — Колесо фортуны</title>
 
-<style>body {
-  background: radial-gradient(circle at top, #382416, #100b07 75%) !important;
-  color: #f5dfb0 !important;
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 12px;
+  background:
+    radial-gradient(ellipse at top, #493019 0%, #17100c 55%, #080605 100%);
+  color: #ffe5ad;
+  font-family: Arial, sans-serif;
+  text-align: center;
 }
 
 .panel {
-  background: linear-gradient(145deg, #21170f, #0b0907) !important;
-  border: 2px solid #c99a45 !important;
-  box-shadow: 0 0 25px #d49b3b55 !important;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 25px 16px;
+  background: linear-gradient(145deg, #21170f, #090706);
+  border: 2px solid #c99a45;
+  border-radius: 24px;
+  box-shadow: 0 0 35px #d49b3b55;
 }
 
 h1 {
-  color: #f5d48a !important;
-  text-shadow: 0 0 12px #d99b37 !important;
+  color: #ffdf91;
+  font-size: 30px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px #e6ad4d;
+}
+
+.sub {
+  color: #d6a64e;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
 }
 
 .wheel-wrap {
+  position: relative;
+  width: min(86vw, 360px);
+  aspect-ratio: 1;
+  margin: 25px auto;
   filter: drop-shadow(0 0 18px #e6ad4d88);
 }
 
-.wheel width: 300px;
-height: 300px;
-position: relative;
-border-radius: 50%;
-overflow: hidden;
-background: conic-gradient(
-  #d9a441 0deg 60deg,
-  #21170f 60deg 120deg,
-  #d9a441 120deg 180deg,
-  #21170f 180deg 240deg,
-  #d9a441 240deg 300deg,
-  #21170f 300deg 360deg
-);
-border: 7px solid #d5a34d;
-box-shadow: 0 0 20px #f0c36b66;{
-  border-color: #d5a34d !important;
-  box-shadow: 0 0 20px #f0c36b66 !important;
+.wheel {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  background: conic-gradient(
+    #e8b94f 0deg 60deg,
+    #24170d 60deg 120deg,
+    #e8b94f 120deg 180deg,
+    #24170d 180deg 240deg,
+    #e8b94f 240deg 300deg,
+    #24170d 300deg 360deg
+  );
+  border: 8px solid #f4d184;
+  box-shadow: inset 0 0 20px #000, 0 0 25px #d99b37;
+  transition: transform 6s cubic-bezier(.12,.75,.12,1);
 }
+
+.label {
+  position: absolute;
+  width: 30%;
+  color: #fff0c9;
+  font-size: clamp(10px, 3vw, 14px);
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 0 2px 4px #000;
+  line-height: 1.3;
+}
+
+.l1 { top: 12%; left: 35%; }
+.l2 { top: 29%; right: 5%; }
+.l3 { bottom: 20%; right: 7%; }
+.l4 { bottom: 10%; left: 35%; }
+.l5 { bottom: 27%; left: 5%; }
+.l6 { top: 29%; left: 5%; }
 
 .center {
-  background: radial-gradient(circle, #f8d98b, #9b641d) !important;
-  border-color: #f8dda0 !important;
-  color: #241507 !important;
+  position: absolute;
+  width: 23%;
+  height: 23%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 4px solid #ffe6a5;
+  background: radial-gradient(circle, #f8d98b, #9b641d);
+  color: #241507;
+  font-size: 0;
+  box-shadow: 0 0 20px #ffcf69;
 }
 
-button {
-  background: linear-gradient(180deg, #ffe3a0, #bd812b) !important;
-  color: #211306 !important;
-  border: 2px solid #ffe6ad !important;
-  box-shadow: 0 4px 0 #714515 !important;
+.center::before {
+  content: "♛";
+  font-size: 42px;
+  color: #fff0bd;
+  text-shadow: 0 2px 5px #714515;
+}
+
+.pointer {
+  position: absolute;
+  z-index: 5;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 17px solid transparent;
+  border-right: 17px solid transparent;
+  border-top: 35px solid #ffe09a;
+  filter: drop-shadow(0 3px 4px #000);
 }
 
 input {
-  background: #100c08 !important;
-  color: #ffe4a8 !important;
-  border: 1px solid #bd8a3c !important;
+  width: 100%;
+  max-width: 330px;
+  padding: 15px;
+  margin: 12px auto;
+  border: 1px solid #d5a34d;
+  border-radius: 12px;
+  background: #100c08;
+  color: #ffe4a8;
+  font-size: 18px;
+  text-align: center;
 }
 
-.rules, .note, .result {
-  color: #e8d1a5 !important;
+button {
+  width: 100%;
+  max-width: 330px;
+  padding: 16px;
+  margin: 12px auto;
+  border: 2px solid #ffe6ad;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffe3a0, #bd812b);
+  color: #211306;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  box-shadow: 0 5px 0 #714515, 0 0 18px #d99b3766;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+#message {
+  margin: 20px 0;
+  color: #ffe2a1;
+  font-size: 17px;
+}
+
+.rules {
+  color: #d9c39b;
+  font-size: 13px;
+  line-height: 1.6;
 }
 </style>
 
